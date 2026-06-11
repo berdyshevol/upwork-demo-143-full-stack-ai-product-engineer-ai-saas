@@ -15,6 +15,7 @@ export async function POST(req: NextRequest) {
   const res = NextResponse.json({ email: user.email, name: user.name, role: user.role });
   res.cookies.set(SESSION_COOKIE, makeSessionValue(user.email, user.role), {
     httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
     maxAge: 60 * 60 * 8,

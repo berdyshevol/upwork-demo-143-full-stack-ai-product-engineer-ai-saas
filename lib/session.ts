@@ -1,9 +1,11 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 
-// Demo-only secret baked into the prototype. In production this comes from a
-// secret manager (and sessions live in a store with revocation + expiry).
-const SECRET = "regdocs-demo-secret-v1";
+// SESSION_SECRET comes from the environment (set per-deployment from a secret
+// manager). The baked-in fallback exists only so the demo runs with zero
+// config; a production build must set SESSION_SECRET — and would use opaque
+// server-side session IDs so sessions can be revoked.
+const SECRET = process.env.SESSION_SECRET ?? "regdocs-demo-secret-v1";
 
 export const SESSION_COOKIE = "regdocs_session";
 

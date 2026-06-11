@@ -4,6 +4,14 @@ import type { Chunk, DocKind } from "@/lib/corpus";
 
 export const runtime = "nodejs";
 
+// Caps on *decompressed* content — the 10 MB upload limit alone doesn't stop
+// zip bombs (DOCX/XLSX are zip containers). Production additionally parses in
+// an isolated worker with a hard memory limit.
+const MAX_TEXT_CHARS = 2_000_000;
+const MAX_SHEETS = 20;
+const MAX_ROWS_PER_SHEET = 5_000;
+const MAX_CELL_CHARS = 500;
+
 /**
  * Parses an uploaded PDF / DOCX / XLSX / TXT into citable chunks and returns
  * them to the browser. The file is processed in memory and never persisted —
@@ -36,32 +44,34 @@ export async function POST(req: NextRequest) {
       kind = "pdf";
       const pdfParse = (await import("pdf-parse/lib/pdf-parse.js")).default;
       const parsed = await pdfParse(buffer);
-      chunks = chunkText(parsed.text, "part");
+      chunks = chunkText(parsed.text.slice(0, MAX_TEXT_CHARS), "part");
     } else if (lower.endsWith(".docx")) {
       kind = "docx";
       const mammoth = await import("mammoth");
       const result = await mammoth.extractRawText({ buffer });
-      chunks = chunkText(result.value, "part");
+      chunks = chunkText(result.value.slice(0, MAX_TEXT_CHARS), "part");
     } else if (lower.endsWith(".xlsx") || lower.endsWith(".xls")) {
       kind = "xlsx";
       const XLSX = await import("xlsx");
       const wb = XLSX.read(buffer, { type: "buffer" });
       chunks = [];
-      for (const sheetName of wb.SheetNames) {
+      for (const sheetName of wb.SheetNames.slice(0, MAX_SHEETS)) {
         const rows: string[][] = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], {
           header: 1,
           raw: false,
           defval: "",
         });
         const text = rows
+          .slice(0, MAX_ROWS_PER_SHEET)
           .filter((r) => r.some((c) => String(c).trim() !== ""))
-          .map((r) => r.map((c) => String(c).trim()).join(" | "))
-          .join("\n");
+          .map((r) => r.map((c) => String(c).trim().slice(0, MAX_CELL_CHARS)).join(" | "))
+          .join("\n")
+          .slice(0, MAX_TEXT_CHARS);
         for (const c of chunkText(text, `Sheet ${sheetName}, part`)) chunks.push(c);
       }
     } else if (lower.endsWith(".txt") || lower.endsWith(".md")) {
       kind = "txt";
-      chunks = chunkText(buffer.toString("utf8"), "part");
+      chunks = chunkText(buffer.toString("utf8").slice(0, MAX_TEXT_CHARS), "part");
     } else {
       return NextResponse.json(
         { error: "Unsupported file type. Upload PDF, DOCX, XLSX, or TXT." },
@@ -100,10 +110,11 @@ function chunkText(text: string, refPrefix: string): Chunk[] {
     }
   };
   for (const p of paragraphs) {
+    if (chunks.length >= 500) break; // hard cap per document
     if (current.length + p.length > 700 && current.length > 0) flush();
     current = current ? `${current}\n${p}` : p;
     if (current.length > 1400) flush();
   }
   flush();
-  return chunks;
+  return chunks.slice(0, 500);
 }
