@@ -1,5 +1,9 @@
 # RegDocs AI — secure document-intelligence portal (demo)
 
+## Live demo
+
+https://upwork-demo-143-full-stack-ai-produ.vercel.app
+
 A demo prototype built for an Upwork job posting: a secure AI platform for regulated
 organizations with document analysis, a RAG knowledge base, structured AI workflows, and
 downloadable business outputs.
