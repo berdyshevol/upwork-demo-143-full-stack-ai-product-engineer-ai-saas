@@ -1,0 +1,205 @@
+[
+  {
+    "id": "doc-aml",
+    "name": "Global AML & KYC Policy (excerpt).pdf",
+    "kind": "pdf",
+    "source": "seeded",
+    "chunks": [
+      {
+        "id": "aml-1",
+        "ref": "§1 Purpose",
+        "text": "This policy establishes the minimum anti-money-laundering (AML) and know-your-customer (KYC) standards for all business units. It applies to every employee, contractor, and third party acting on behalf of the firm, in all jurisdictions where the firm operates."
+      },
+      {
+        "id": "aml-2",
+        "ref": "§3.1 Customer Due Diligence",
+        "text": "Customer due diligence (CDD) must be completed before an account is opened. CDD requirements include verifying the customer's legal name, date of birth, registered address, and government-issued identification, and screening the customer against applicable sanctions and watchlists. Beneficial owners holding 25% or more must be identified and verified."
+      },
+      {
+        "id": "aml-3",
+        "ref": "§3.2 Enhanced Due Diligence",
+        "text": "Enhanced due diligence (EDD) is required for high-risk customers, including politically exposed persons (PEPs), customers in high-risk jurisdictions, and accounts with complex ownership structures. EDD requires senior management approval, source-of-funds verification, and documented rationale before onboarding."
+      },
+      {
+        "id": "aml-4",
+        "ref": "§4 Ongoing Monitoring",
+        "text": "Customer activity must be monitored on an ongoing basis against the expected transaction profile established at onboarding. Risk ratings shall be refreshed at least annually for high-risk customers and every three years for standard-risk customers, or upon a trigger event such as adverse media or unusual activity."
+      },
+      {
+        "id": "aml-5",
+        "ref": "§5 Suspicious Activity Reporting",
+        "text": "Employees must escalate suspected suspicious activity to the AML Compliance Officer within 24 hours of detection. The firm shall file a suspicious activity report (SAR) with the competent authority no later than 30 calendar days after the initial detection of facts that constitute a basis for filing."
+      },
+      {
+        "id": "aml-6",
+        "ref": "§6 Record Retention",
+        "text": "All CDD records, transaction records, and SAR documentation must be retained for a minimum of five years after the end of the customer relationship, in a form that is retrievable for regulators within ten business days. Records containing personal data must be stored encrypted at rest."
+      },
+      {
+        "id": "aml-7",
+        "ref": "§7 Training & Governance",
+        "text": "All staff shall complete AML training within 30 days of hire and annually thereafter. The board receives a quarterly AML metrics report covering alert volumes, SAR filings, overdue periodic reviews, and audit findings. The policy is reviewed and re-approved at least annually."
+      }
+    ],
+    "mockFindings": [
+      {
+        "severity": "High",
+        "finding": "SAR filing deadline is defined (30 days) but no intermediate escalation checkpoint exists between the 24-hour internal escalation and the filing date, creating a risk of missed statutory deadlines.",
+        "citation": "Global AML & KYC Policy §5",
+        "recommendation": "Add a tracked 15-day checkpoint with automatic reminders to the AML Compliance Officer and a documented disposition for every escalation."
+      },
+      {
+        "severity": "High",
+        "finding": "Beneficial ownership threshold is fixed at 25% with no provision for jurisdictions that mandate a 10% threshold for certain entity types.",
+        "citation": "Global AML & KYC Policy §3.1",
+        "recommendation": "Introduce a jurisdiction matrix that overrides the default threshold where local law is stricter, and re-paper affected customers."
+      },
+      {
+        "severity": "Medium",
+        "finding": "Annual risk-rating refresh for high-risk customers may lag trigger events; the policy lists adverse media as a trigger but does not assign an owner or SLA for trigger-event reviews.",
+        "citation": "Global AML & KYC Policy §4",
+        "recommendation": "Assign trigger-event reviews to the first line with a 10-business-day SLA and track completion in the quarterly board report."
+      },
+      {
+        "severity": "Medium",
+        "finding": "Record retention requires regulator retrieval within ten business days but does not specify the system of record or an indexed retrieval procedure.",
+        "citation": "Global AML & KYC Policy §6",
+        "recommendation": "Name the system of record, define the retrieval runbook, and test retrieval annually as part of the compliance testing plan."
+      },
+      {
+        "severity": "Low",
+        "finding": "Training is required within 30 days of hire, but the policy does not address contractors' refresher cadence explicitly.",
+        "citation": "Global AML & KYC Policy §7",
+        "recommendation": "Extend the annual refresher requirement explicitly to contractors and third parties acting on the firm's behalf."
+      }
+    ]
+  },
+  {
+    "id": "doc-msa",
+    "name": "Vendor Master Services Agreement (excerpt).docx",
+    "kind": "docx",
+    "source": "seeded",
+    "chunks": [
+      {
+        "id": "msa-1",
+        "ref": "§8 Confidentiality",
+        "text": "Each party shall protect the other party's Confidential Information with at least the same degree of care it uses for its own confidential information, and no less than reasonable care. Confidential Information may be used solely to perform obligations under this Agreement and may not be disclosed to third parties without prior written consent."
+      },
+      {
+        "id": "msa-2",
+        "ref": "§9 Intellectual Property",
+        "text": "All work product, deliverables, designs, prompts, workflows, templates, scoring logic, documentation, and source code created by Vendor specifically for Client under this Agreement are works made for hire and are owned exclusively by Client upon payment. Vendor retains no right to reuse, resell, or repurpose Client-specific work product."
+      },
+      {
+        "id": "msa-3",
+        "ref": "§10 Data Protection",
+        "text": "Vendor shall process Client Data only on documented instructions from Client. Vendor may not engage a subprocessor without Client's prior written authorization and shall flow down equivalent data-protection obligations to any approved subprocessor. Client Data must be encrypted in transit and at rest."
+      },
+      {
+        "id": "msa-4",
+        "ref": "§11 Security Incidents",
+        "text": "Vendor shall notify Client of any confirmed security incident affecting Client Data without undue delay and in any event within 48 hours of confirmation. The notification must describe the nature of the incident, the categories of data affected, and the remediation steps taken or proposed."
+      },
+      {
+        "id": "msa-5",
+        "ref": "§12 Audit Rights",
+        "text": "Client may audit Vendor's compliance with this Agreement once per year upon 30 days' written notice, or at any time following a security incident. Vendor shall make available all information reasonably necessary to demonstrate compliance, including penetration test summaries and access logs."
+      },
+      {
+        "id": "msa-6",
+        "ref": "§14 Termination & Data Return",
+        "text": "Upon termination or expiration of this Agreement, Vendor shall, at Client's election, return or securely destroy all Client Data within 30 days and certify destruction in writing. Sections governing confidentiality, intellectual property, and liability survive termination."
+      }
+    ],
+    "mockFindings": [
+      {
+        "severity": "High",
+        "finding": "Subprocessor authorization is required in writing, but the agreement excerpt contains no list of currently approved subprocessors, making the control unverifiable.",
+        "citation": "Vendor MSA §10",
+        "recommendation": "Attach an approved-subprocessor schedule as an exhibit and require notice plus objection rights for any change."
+      },
+      {
+        "severity": "Medium",
+        "finding": "Incident notification is set at 48 hours from confirmation, not from detection — confirmation timing is vendor-controlled and could delay notice materially.",
+        "citation": "Vendor MSA §11",
+        "recommendation": "Re-anchor the notification clock to detection or reasonable suspicion, and add a 72-hour outer bound regardless of confirmation status."
+      },
+      {
+        "severity": "Medium",
+        "finding": "Audit rights are annual with 30 days' notice, but there is no defined scope for audit artifacts beyond penetration test summaries and access logs.",
+        "citation": "Vendor MSA §12",
+        "recommendation": "Enumerate audit artifacts (SOC 2 report, vulnerability management evidence, subprocessor audit results) to avoid scope disputes."
+      },
+      {
+        "severity": "Low",
+        "finding": "Data return on termination allows 30 days but does not specify the format of returned data or interim read-only access.",
+        "citation": "Vendor MSA §14",
+        "recommendation": "Specify machine-readable export formats and read-only access during the transition window."
+      }
+    ]
+  },
+  {
+    "id": "doc-soc2",
+    "name": "SOC 2 Controls Register (excerpt).xlsx",
+    "kind": "xlsx",
+    "source": "seeded",
+    "chunks": [
+      {
+        "id": "soc2-1",
+        "ref": "Sheet: Controls, row 2",
+        "text": "Control CC6.1 Logical access: Access to production systems is granted on least-privilege via role-based access control (RBAC); access requests require manager approval and are reviewed quarterly. Owner: Head of Engineering. Evidence: access review exports, ticket history."
+      },
+      {
+        "id": "soc2-2",
+        "ref": "Sheet: Controls, row 3",
+        "text": "Control CC6.6 Authentication: Multi-factor authentication is enforced for all employee access to production infrastructure and the admin console. Shared accounts are prohibited. Owner: IT Security. Evidence: IdP policy export, MFA enrollment report."
+      },
+      {
+        "id": "soc2-3",
+        "ref": "Sheet: Controls, row 5",
+        "text": "Control CC7.2 Monitoring & audit logging: Security-relevant events (logins, privilege changes, data exports) are logged centrally with tamper-evident storage and retained for 12 months. Alerts page on-call within 15 minutes for critical events. Owner: Platform team."
+      },
+      {
+        "id": "soc2-4",
+        "ref": "Sheet: Controls, row 7",
+        "text": "Control CC6.7 Encryption: Customer data is encrypted at rest (AES-256) and in transit (TLS 1.2+). Encryption keys are rotated annually and managed in a cloud KMS with split administrative duties. Owner: Infrastructure."
+      },
+      {
+        "id": "soc2-5",
+        "ref": "Sheet: Controls, row 9",
+        "text": "Control CC9.2 Vendor management: Critical vendors undergo security review before onboarding and annually thereafter; reviews cover SOC 2 reports, data processing terms, and incident history. Owner: Compliance. Evidence: vendor register, review checklists."
+      },
+      {
+        "id": "soc2-6",
+        "ref": "Sheet: Controls, row 11",
+        "text": "Control CC7.4 Incident response: A documented incident response plan defines severity levels, roles, and customer notification obligations. Tabletop exercises are conducted twice per year and post-incident reviews are mandatory for Sev-1 and Sev-2 incidents."
+      }
+    ],
+    "mockFindings": [
+      {
+        "severity": "High",
+        "finding": "Audit log retention is 12 months, which is below the 5-year retention demanded by the firm's own AML record-retention policy for in-scope financial systems.",
+        "citation": "SOC 2 Controls Register row 5",
+        "recommendation": "Extend retention for regulated-system audit logs to 5 years via tiered cold storage, and reconcile the controls register with the AML policy."
+      },
+      {
+        "severity": "Medium",
+        "finding": "Quarterly access reviews are defined, but the register lists no compensating control for revoking access of off-boarded contractors between review cycles.",
+        "citation": "SOC 2 Controls Register row 2",
+        "recommendation": "Integrate HR off-boarding events with the IdP so access is revoked within 24 hours of separation, and log the revocation as evidence."
+      },
+      {
+        "severity": "Medium",
+        "finding": "Key rotation is annual, but there is no documented procedure for emergency rotation after a suspected key compromise.",
+        "citation": "SOC 2 Controls Register row 7",
+        "recommendation": "Add an emergency rotation runbook with a tested RTO and include it in the twice-yearly tabletop exercises."
+      },
+      {
+        "severity": "Low",
+        "finding": "Vendor reviews are annual but the register does not define a materiality threshold that would trigger an out-of-cycle review.",
+        "citation": "SOC 2 Controls Register row 9",
+        "recommendation": "Define trigger events (incident, ownership change, scope change) that force an immediate vendor re-review."
+      }
+    ]
+  }
+]

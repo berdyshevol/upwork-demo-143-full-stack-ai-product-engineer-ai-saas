@@ -1,0 +1,17 @@
+Acceptable Use and Data Handling Policy (sample upload)
+
+1. Purpose
+
+This sample policy exists to exercise the document upload and parsing pipeline of the demo. It defines how employees must handle company and customer data across approved systems.
+
+2. Data classification
+
+All data must be classified as Public, Internal, or Restricted at the time of creation. Restricted data must never be stored on personal devices and must be encrypted at rest and in transit.
+
+3. Access requests
+
+Access to Restricted data shall be requested through the access-management system, requires manager approval, and must be reviewed quarterly. Access that has not been used for 90 days shall be revoked automatically.
+
+4. Incident reporting
+
+Suspected data incidents must be reported to the security team within 4 hours of discovery. The security team shall triage every report within one business day and record the outcome in the incident register.
